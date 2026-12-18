@@ -41,8 +41,9 @@ Slices, as on the pie (`collector_req.md`, and `slots` / `resort_slot` in `confi
 3 washer 1/4, 4 bolt 5/16, 5 nut 5/16, 6 washer 5/16, 7 Rework (everything the sorter is not sure about),
 8 Misc (not used yet). The software's labels `bolt-0.375` etc. are the 5/16" parts.
 
-Every move of `collector/collector.ino` takes 300 ms, whether 1 slice or 4. The laptop uses `min_gap_ms` in
-`config.json` (with `step_ms` 0) to keep parts for different slices far enough apart.
+The longest move of `collector/collector.ino` (4 slices) takes `MOVE_TIME_MS` = 200 ms. Shorter moves use the same
+acceleration and take `MOVE_TIME_MS x sqrt(slices / 4)`: 100, 141, 173 ms. The laptop mirrors this with
+`min_gap_ms` 200 and `scale_moves` true in `config.json` to keep parts for different slices far enough apart.
 
 ## Status light
 

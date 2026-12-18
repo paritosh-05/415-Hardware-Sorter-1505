@@ -81,6 +81,8 @@ class Tracker:
         self.tracks = []
         self.next_id = 1
         self.belt_speed = cfg.init_speed_mm_s
+        self.live_speed = cfg.init_speed_mm_s  # follow_belt: speed at this instant (belt_speed is its recent median)
+        self._live = []                       # follow_belt: (time, speed of the parts in view) for the last few seconds
         self._speeds = []
         self.t_prev = None
         self.counts = dict(parts=0, lost=0)
@@ -172,10 +174,20 @@ class Tracker:
                     tr.flags.add("lost")
                 tr.done = True
 
-        if cfg.follow_belt:                       # unsteady belt: its speed is whatever the parts in view do now
+        if cfg.follow_belt:
+            # Unsteady belt. Two speeds: live_speed = what the parts in view are doing on this frame (used to
+            # move the waiting parts along), and belt_speed = its median over the last speed_window_s (used to
+            # predict how long the rest of the trip takes). The belt on the rig ripples by about 5% several
+            # times a second; one instant's speed would throw every prediction about by that much.
             vs = self._live_speeds(t)
+            self._live = [(ts, v) for ts, v in self._live if t - ts <= cfg.speed_window_s]
             if vs:
-                self.belt_speed = float(np.median(vs))
+                self.live_speed = float(np.median(vs))
+                self._live.append((t, self.live_speed))
+            if self._live:
+                self.belt_speed = float(np.median([v for _, v in self._live]))
+            if not vs:
+                self.live_speed = self.belt_speed     # nothing in view: best guess is the recent median
         if seam_done is not None:
             finished.append(seam_done)
         for tr in list(self.tracks):
@@ -307,7 +319,7 @@ class Tracker:
             if not follow:
                 self.belt_speed = float(np.median(self._speeds))
         if follow and not (v is not None and ref and abs(v / ref - 1.0) > self.cfg.slip_tol):
-            tr.speed = v or self.belt_speed
+            tr.speed = self.belt_speed if self._live else (v or self.belt_speed)
         elif v is not None and ref and abs(v / ref - 1.0) > self.cfg.slip_tol:
             tr.flags.add("slipping")               # rolling or sliding: its arrival can't be trusted
             tr.speed, tr.speed_alt = v, ref        # keep both guesses; the landing window covers both

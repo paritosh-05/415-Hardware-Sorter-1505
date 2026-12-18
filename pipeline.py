@@ -125,13 +125,14 @@ class Pipeline:
     def _retime(self, t, now):
         """Unsteady belt: move every waiting part along by the speed the belt has right now, and tell the
         collector again when a landing time has changed. With nothing in view the last speed is kept."""
-        cfg, v = self.cfg, max(self.tracker.belt_speed, 1.0)
+        cfg = self.cfg
+        v_now, v = max(self.tracker.live_speed, 1.0), max(self.tracker.belt_speed, 1.0)
         for pid, st in list(self._follow.items()):
             rec = self.records.get(pid)
             if rec is None:
                 del self._follow[pid]
                 continue
-            st["dist"] -= v * (t - st["t"])
+            st["dist"] -= v_now * (t - st["t"])
             st["t"] = t
             if st["dist"] <= 0:                           # off the end of the belt: nothing left to correct
                 del self._follow[pid]

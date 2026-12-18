@@ -1,40 +1,45 @@
 Geometric model (mm):
-  bolt-0.25: mode with 46 examples  L=28.92±0.72  W=12.26±0.39  A=181.97±9.10  Dh=0.00±0.50  S=0.70±0.03  Wm=6.01±0.30
+  bolt-0.25: mode with 200 examples  L=28.87±0.72  W=12.21±0.35  A=182.94±9.15  Dh=0.00±0.50  S=0.70±0.03  Wm=6.02±0.30
   bolt-0.25: ignored 1 odd example(s) (not enough to form a mode)
-  bolt-0.375: mode with 31 examples  L=30.39±0.76  W=14.33±0.36  A=242.33±12.12  Dh=0.00±0.50  S=0.74±0.03  Wm=7.52±0.30
-  nut-0.25: mode with 30 examples  L=11.81±0.30  W=11.32±0.30  A=101.76±6.00  Dh=0.00±0.50  S=0.97±0.03  Wm=9.34±0.44
-  nut-0.25: mode with 10 examples  L=12.50±0.31  W=8.41±0.30  A=88.66±6.00  Dh=0.00±0.50  S=0.94±0.05  Wm=8.02±0.30
-  nut-0.25: mode with 3 examples  L=12.65±0.32  W=6.21±0.30  A=52.56±6.00  Dh=0.00±0.50  S=0.74±0.05  Wm=5.53±0.34
+  bolt-0.25: ignored 1 odd example(s) (not enough to form a mode)
+  bolt-0.375: mode with 115 examples  L=30.47±0.76  W=14.26±0.36  A=241.15±12.06  Dh=0.02±0.50  S=0.74±0.03  Wm=7.53±0.30
+  bolt-0.375: ignored 3 odd example(s) (not enough to form a mode)
+  nut-0.25: mode with 85 examples  L=12.02±0.32  W=11.34±0.30  A=103.75±6.00  Dh=0.00±0.50  S=0.97±0.03  Wm=9.62±0.50
+  nut-0.25: mode with 26 examples  L=12.47±0.31  W=8.51±0.30  A=89.21±6.00  Dh=0.00±0.50  S=0.93±0.05  Wm=8.16±0.30
+  nut-0.25: ignored 3 odd example(s) (not enough to form a mode)
   nut-0.25: ignored 2 odd example(s) (not enough to form a mode)
   nut-0.25: ignored 1 odd example(s) (not enough to form a mode)
   nut-0.25: ignored 1 odd example(s) (not enough to form a mode)
   nut-0.25: ignored 1 odd example(s) (not enough to form a mode)
-  nut-0.375: mode with 31 examples  L=13.67±0.34  W=12.99±0.32  A=134.93±6.75  Dh=0.00±0.50  S=0.97±0.03  Wm=10.68±0.52
-  nut-0.375: mode with 12 examples  L=14.35±0.36  W=9.48±0.30  A=106.22±6.00  Dh=0.00±0.50  S=0.88±0.05  Wm=8.99±0.30
+  nut-0.375: mode with 164 examples  L=14.04±0.35  W=13.03±0.33  A=138.33±6.92  Dh=0.00±0.50  S=0.97±0.03  Wm=11.26±0.58
+  nut-0.375: mode with 27 examples  L=14.37±0.36  W=9.55±0.34  A=110.62±7.91  Dh=0.00±0.50  S=0.90±0.05  Wm=9.06±0.30
   nut-0.375: ignored 1 odd example(s) (not enough to form a mode)
-  washer-0.25: mode with 48 examples  L=15.98±0.40  W=15.50±0.39  A=194.03±9.70  Dh=5.81±0.50  S=0.99±0.03  Wm=13.36±0.33
-  washer-0.375: mode with 45 examples  L=21.66±0.54  W=21.52±0.54  A=367.97±18.40  Dh=8.57±0.50  S=0.99±0.03  Wm=18.44±0.46
+  nut-0.375: ignored 1 odd example(s) (not enough to form a mode)
+  nut-0.375: ignored 1 odd example(s) (not enough to form a mode)
+  nut-0.375: ignored 1 odd example(s) (not enough to form a mode)
+  washer-0.25: mode with 156 examples  L=15.96±0.40  W=15.48±0.39  A=193.65±9.68  Dh=5.81±0.50  S=0.99±0.03  Wm=13.34±0.33
+  washer-0.375: mode with 88 examples  L=21.79±0.54  W=21.60±0.54  A=371.26±18.56  Dh=8.47±0.50  S=0.99±0.03  Wm=18.50±0.46
 
 Appearance model:
-  bolt-0.25: 346 views, typical distance 0.10, unfamiliar beyond 0.30
-  bolt-0.375: 232 views, typical distance 0.15, unfamiliar beyond 0.46
-  nut-0.25: 359 views, typical distance 0.10, unfamiliar beyond 0.60
-  nut-0.375: 333 views, typical distance 0.08, unfamiliar beyond 0.42
-  washer-0.25: 355 views, typical distance 0.05, unfamiliar beyond 0.30
-  washer-0.375: 330 views, typical distance 0.06, unfamiliar beyond 0.30
-  leave-one-part-out check: 1945/1955 views matched their own label
+  bolt-0.25: 1476 views, typical distance 0.07, unfamiliar beyond 0.30
+  bolt-0.375: 869 views, typical distance 0.10, unfamiliar beyond 0.38
+  nut-0.25: 884 views, typical distance 0.09, unfamiliar beyond 0.45
+  nut-0.375: 1454 views, typical distance 0.07, unfamiliar beyond 0.36
+  washer-0.25: 1155 views, typical distance 0.05, unfamiliar beyond 0.30
+  washer-0.375: 646 views, typical distance 0.07, unfamiliar beyond 0.30
+  leave-one-part-out check: 6467/6484 views matched their own label
 
 Taught examples re-checked by the geometric model:
-  bolt-0.25: certain 10, confident 36, unknown 1
-  bolt-0.375: certain 6, confident 25
-  nut-0.25: WRONG (nut-0.375) 1, certain 3, confident 33, unknown 1, unsure 10
-  nut-0.375: certain 5, confident 39
-  washer-0.25: certain 48
-  washer-0.375: certain 45
+  bolt-0.25: certain 37, confident 155, unknown 2, unsure 8
+  bolt-0.375: certain 10, confident 104, unknown 3, unsure 1
+  nut-0.25: WRONG (nut-0.375) 1, certain 12, confident 84, unknown 5, unsure 17
+  nut-0.375: certain 27, confident 161, unknown 1, unsure 6
+  washer-0.25: certain 156
+  washer-0.375: certain 88
 Closest pairs (rival's worst z; below 5 means these two are hard to tell apart by size):
-  nut-0.25 / nut-0.375: 4.5
-  bolt-0.25 / bolt-0.375: 5.1
-  nut-0.25 / nut-0.25: 5.3
-  washer-0.25 / washer-0.375: 10.6
-  nut-0.375 / washer-0.25: 11.3
-  bolt-0.25 / bolt-0.25: 34.2
+  nut-0.25 / nut-0.25: 4.3
+  nut-0.25 / nut-0.375: 4.3
+  bolt-0.25 / bolt-0.375: 4.6
+  bolt-0.25 / bolt-0.25: 5.7
+  washer-0.25 / washer-0.375: 10.7
+  nut-0.375 / washer-0.25: 11.2

@@ -140,12 +140,24 @@ focus changes.
 
 | Setting | Meaning | How to get it |
 |---|---|---|
-| `drop_distance_mm` | from the yellow DECIDE line to where parts leave the belt | tape measure. This branch's `config.json` has 500 (and `fall_ms` 350); on the `windows` branch Paritosh measured 1.2 ft = 366 mm on 22 Nov (with `fall_ms` 150). Same rig, so agree on one |
-| `fall_ms` | belt end to landing in the slot | slow-motion phone video |
-| `min_gap_ms` | collector's move plus settle | `collector.ino` moves take 300 ms; 300 now, 400 recommended (`collector_open_questions.md`) |
+| `drop_distance_mm` | from the yellow DECIDE line to where parts leave the belt | tape measure, then tune on the rig. 366 mm measured 22 Nov; tuned to 245 by 13 Dec on the Windows laptop; this branch's `config.json` now uses the same values (same rig) |
+| `fall_ms` | belt end to landing in the slot | slow-motion phone video (40 as tuned) |
+| `min_gap_ms` | time of the collector's longest move (4 slices) | must equal `MOVE_TIME_MS` in `collector.ino`: 200 |
+| `scale_moves` | shorter moves need less gap: `min_gap_ms x sqrt(slices / 4)` | `true` with the current `collector.ino` (1 slice 100 ms, 2 = 141, 3 = 173, 4 = 200) |
 | `extent_factor` | how much of a part's length counts as landing-time uncertainty (0.5) | compare slow-motion video of bolts dropping with `t_drop` in the log |
 | `slots` | which slot each label goes to; `resort_slot` | agree with the collector layout |
-| `step_ms`, `settle_ms` | optional: time per slice step, so neighbours need less gap | 0 for `collector.ino` (every move 300 ms) |
+| `step_ms`, `settle_ms` | optional: time per slice step, so neighbours need less gap | `step_ms` 0 for `collector.ino` (it uses `scale_moves`) |
+
+## Tuning while it runs (`tune.py`)
+
+Added 6 December 2026. `python tune.py` opens a page at http://127.0.0.1:8765 with sliders for the timing,
+spacing, belt-following and strictness settings, buttons for common symptoms, and the re-sort reasons of the
+last run. It writes `config.json` (a backup is kept per session, with Undo). A running `python sorter.py run`
+re-reads `config.json` about twice a second (`live.py`) and applies those settings without a restart; camera,
+lane, scale and slot settings still need a restart. Detection settings are locked on the page because changing
+them changes measured sizes, which means re-teaching.
+
+Setup `b` on a noisy belt now only warns. It used to raise `edge_grad`, which made parts measure small.
 
 ## Unsteady belt (`follow_belt`)
 
@@ -268,6 +280,12 @@ seam handling was tested by replaying photos of the real seam as a moving belt.
   set the belt speed to 1 mm/s and moved one part's landing time by two minutes.
 - The many "hanging off the belt edge" re-sorts in that run have not been looked into.
 
-**Not tested:** sorting accuracy with the collector connected (which bin each part really lands in). `drop_distance_mm`, `fall_ms`, `min_gap_ms` and
-`extent_factor` in `config.json` are still placeholders. If they are wrong, a correctly identified part can
-still land in the wrong bin. Also untested: parts arriving from the feeder instead of by hand.
+**6 to 13 December 2026 (rig tuning before the showcase):** collector moves shortened to 200 ms for the longest
+move with shorter moves scaled (`scale_moves`), acceleration share 0.33, `drop_distance_mm` 245, `fall_ms` 40,
+`extent_factor` 0.35, exposure -11, lane `[3, 60, 1280, 777]`, models rebuilt from the examples taught on
+6 December. The team reported the showcase batch sorted in about three Rework passes; bin-by-bin counts were
+not recorded here.
+
+**Not recorded:** a bin-by-bin count of sorting accuracy with the collector connected. `drop_distance_mm`,
+`fall_ms`, `min_gap_ms` and `extent_factor` in `config.json` were tuned by eye on the rig; if the belt, the pie
+or the camera position changes they need tuning again, or a correctly identified part can land in the wrong bin.

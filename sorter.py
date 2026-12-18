@@ -32,6 +32,7 @@ import numpy as np
 from camera import CameraSource, FileSource, Recorder, list_cameras
 from collector import NullLink, SerialLink, list_ports
 from config import QUARTER_MM, Config
+from live import LiveConfig
 from pipeline import BG_FILE, Pipeline, build_models
 
 
@@ -95,8 +96,9 @@ def grab_background(src, pipe, cfg, last_idx, n=30):
     print(f"[background] averaged {k} frames -> {BG_FILE}.  Empty-belt edge noise {noise:.4f} "
           f"(edge threshold {cfg.edge_grad}).")
     if noise * 2.5 > cfg.edge_grad:
-        cfg.edge_grad = round(noise * 2.5, 3)
-        print(f"   belt is noisier than expected -> edge threshold raised to {cfg.edge_grad}. More light / less gain helps.")
+        # Warn only. Raising the threshold here made every part measure small against the taught models.
+        print(f"   WARNING: the 'empty' belt looks noisy (edge noise x 2.5 = {noise * 2.5:.3f}, threshold {cfg.edge_grad}). "
+              f"The seam or a part was probably in view: clear the belt and press b again. The threshold was NOT changed.")
     if blobs:
         print(f"   WARNING: {len(blobs)} thing(s) detected on the 'empty' belt. Clear the belt and press b again.")
     return idx
@@ -136,6 +138,7 @@ def loop(args, cfg, mode, label=None):
     if not args.headless:
         cv2.namedWindow("Sorter", cv2.WINDOW_NORMAL | cv2.WINDOW_KEEPRATIO)
     last_idx, f, paused, show_mask, mask_open = 0, None, False, False, False
+    live = LiveConfig(cfg, args.config) if mode == "run" else None     # tune.py can change settings mid-run
     loop_fps, t_prev = 0.0, time.perf_counter()
     while True:
         if not paused or f is None:
@@ -149,6 +152,8 @@ def loop(args, cfg, mode, label=None):
                     os.makedirs(os.path.dirname(args.file) or ".", exist_ok=True)
                     rec = Recorder(args.file, f.image.shape, cfg.fps)
                 rec.write(f.image, f.t)
+            if live:
+                live.check()
             pipe.process(f.image, f.t, time.perf_counter() if src.live else f.t)
             for line in link.poll():
                 if line.startswith("E"):
