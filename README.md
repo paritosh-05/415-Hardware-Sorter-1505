@@ -227,6 +227,7 @@ Each `run` writes `runs/<time>/`:
 | File | Job |
 |---|---|
 | `sorter.py` | command line and windows |
+| `tune.py`, `live.py` | tuning page for `config.json`; reloads settings into a running sorter |
 | `config.py` | all settings |
 | `camera.py` | camera thread, file replay, recorder |
 | `uvc_mac.py` | macOS only: exposure and gain sent to the camera over USB |
@@ -244,6 +245,7 @@ Each `run` writes `runs/<time>/`:
 | `collector/collector.ino`, `collector_req.md` | Arduino Uno code for the pie and the backlight; requirements and pinout |
 | `collector/PINOUT.md` | Arduino Uno pinout on one page: stepper driver, LED panels, power, quick checks |
 | `stepper_serial_moves.ino` | the original stepper test the collector's motion is based on |
+| `feeder_analysis/` | MATLAB script for the feeder dynamics analysis (not part of the sorter software) |
 
 ## What has and has not been tested
 
