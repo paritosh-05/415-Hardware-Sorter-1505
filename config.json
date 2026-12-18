@@ -8,10 +8,10 @@
   "gain": 0,
   "px_per_mm": 16.029,
   "lane": [
-    0,
-    84,
+    3,
+    60,
     1280,
-    771
+    777
   ],
   "flow_left_to_right": false,
   "detect_scale": 0.5,
@@ -24,7 +24,7 @@
   "min_area_mm2": 25.0,
   "max_area_mm2": 1500.0,
   "seam_ignore": true,
-  "seam_extra_frac": 0.06,
+  "seam_extra_frac": 0.05,
   "seam_extra_mm2": 10.0,
   "seam_min_lane_mm": 36.0,
   "hole_min_mm": 2.0,
@@ -40,13 +40,18 @@
   "init_speed_mm_s": 60.0,
   "match_gate_mm": 5.0,
   "lost_after_s": 0.2,
-  "slip_tol": 0.06,
-  "drop_distance_mm": 366.0,
-  "fall_ms": 150.0,
-  "extent_factor": 0.5,
-  "min_gap_ms": 300.0,
+  "slip_tol": 0.08,
+  "follow_belt": true,
+  "speed_window_s": 3.0,
+  "speed_tol": 0.01,
+  "retime_ms": 40.0,
+  "drop_distance_mm": 245.0,
+  "fall_ms": 40.0,
+  "extent_factor": 0.35,
+  "min_gap_ms": 200.0,
   "step_ms": 0.0,
   "settle_ms": 100.0,
+  "scale_moves": true,
   "same_slot_ok": true,
   "n_slots": 8,
   "resort_slot": 7,
@@ -73,8 +78,5 @@
   "app_k": 5,
   "belt_tol": 0.12,
   "max_cover": 0.35,
-  "stale_s": 0.5,
-  "follow_belt": true,
-  "speed_tol": 0.1,
-  "retime_ms": 40.0
-}
+  "stale_s": 0.5
+}

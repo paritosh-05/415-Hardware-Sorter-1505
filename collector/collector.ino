@@ -26,10 +26,11 @@
 // and the pie turns on, by the shorter way round. With an empty queue it goes to IDLE_SLICE (Rework),
 // so anything the camera did not announce lands there.
 //
-// Every move takes MOVE_TIME_MS (300 ms), whether it is 1 slice or 4, using the move code of
-// stepper_serial_moves.ino (trapezoidal profile, TIME_SCALES_WITH_LENGTH = false). The laptop knows this
-// (min_gap_ms = 300 in config.json): two parts for different slices that land less than 300 ms apart
-// both go to Rework. A move blocks for its 300 ms; serial bytes arriving meanwhile wait in the 64-byte
+// The longest move (4 slices, half way round) takes MOVE_TIME_MS. Shorter moves take less, with the
+// same acceleration: MOVE_TIME_MS * sqrt(slices / 4), so 1 slice = 100 ms, 2 = 141, 3 = 173, 4 = 200.
+// The laptop knows this (min_gap_ms = MOVE_TIME_MS and scale_moves = true in config.json): two parts
+// that land closer together than the move between their slices both go to Rework.
+// A move blocks while it runs; serial bytes arriving meanwhile wait in the 64-byte
 // receive buffer and are read straight after. The LEDs are written once in setup() and never again:
 // writing WS2812 LEDs blocks interrupts, which would lose serial bytes.
 
@@ -51,10 +52,11 @@ const int  N_SLICES = 8;
 const long STEPS_PER_SLICE = MOTOR_STEPS * MICROSTEP * GEAR_RATIO / N_SLICES;   // 1600 (= 180 deg of motor)
 const bool INVERT_DIR = false;      // flip if G,2 from slice 1 turns the pie the wrong way
 
-// Motion, as in stepper_serial_moves.ino: every move takes MOVE_TIME_MS in total, however many slices.
-// If MOVE_TIME_MS changes, change min_gap_ms in config.json to match.
-const unsigned long MOVE_TIME_MS = 300;
-const float ACCEL_FRACTION = 0.25;  // share of the move spent speeding up (and the same slowing down)
+// Motion: trapezoidal profile as in stepper_serial_moves.ino. MOVE_TIME_MS is the time of the longest
+// move (N_SLICES / 2 slices); shorter moves are quicker, see moveTimeMs().
+// If MOVE_TIME_MS changes, change min_gap_ms in config.json to match (and keep scale_moves = true there).
+const unsigned long MOVE_TIME_MS = 200;   // 300 until 24 Nov, 250 until 6 Dec
+const float ACCEL_FRACTION = 0.33;  // share of the move spent speeding up (and the same slowing down). 0.25 until 7 Dec (slight overshoot)
 const unsigned int PULSE_US = 5;    // step pulse high/low width
 
 // ---------------- Behaviour ----------------
@@ -120,9 +122,13 @@ inline void stepPulse() {
 
 // Move n slices in one continuous trapezoidal motion lasting MOVE_TIME_MS (runMove() of
 // stepper_serial_moves.ino with TIME_SCALES_WITH_LENGTH = false). Blocks until the move is over.
+unsigned long moveTimeMs(int n) {             // same acceleration for every move: time grows with sqrt(distance)
+  return (unsigned long)(MOVE_TIME_MS * sqrt((float)n / (float)(N_SLICES / 2)) + 0.5f);
+}
+
 void runMove(bool forward, int n) {
   long D = (long)n * STEPS_PER_SLICE;                     // total steps
-  unsigned long totalUs = MOVE_TIME_MS * 1000UL;
+  unsigned long totalUs = moveTimeMs(n) * 1000UL;
 
   float accelFrac = constrain(ACCEL_FRACTION, 0.01, 0.5);
   float Tf = (float)totalUs;

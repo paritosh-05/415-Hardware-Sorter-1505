@@ -52,12 +52,15 @@ class Config:
     lost_after_s: float = 0.20
     slip_tol: float = 0.06            # a part this much faster/slower than the belt is rolling or sliding
     follow_belt: bool = False         # True = the belt does not hold a steady speed. Belt speed is then taken from
-                                      # the parts in view right now (not the median of the last few), each queued
-                                      # part's landing time keeps being corrected and re-sent as the speed changes,
-                                      # and "moving differently from the belt" only compares parts that are in
-                                      # view together.
+                                      # the parts in view over the last speed_window_s (not the last 9 parts), each
+                                      # queued part's landing time keeps being corrected and re-sent as the speed
+                                      # changes, and "moving differently from the belt" only compares parts that
+                                      # are in view together.
+    speed_window_s: float = 3.0       # follow_belt: belt speed = median over this many seconds
     speed_tol: float = 0.10           # follow_belt: the belt may change this much while nothing is in view to
-                                      # measure it. Every landing window is widened by this share of the travel time.
+                                      # measure it. Every landing window is widened by this share of the travel
+                                      # time, so two parts for different bins must be further apart. 0.03 on a
+                                      # belt that only ripples, 0.10 or more on one that wanders.
     retime_ms: float = 40.0           # follow_belt: re-send a landing time once it has moved by this much
 
     # ---- hand-off to the collector ----------------------------------------------------------
@@ -68,6 +71,9 @@ class Config:
     min_gap_ms: float = 600.0         # two parts needing different slots must be this far apart
     step_ms: float = 0.0              # optional: time per slot step. 0 = always use min_gap_ms
     settle_ms: float = 100.0          # used with step_ms: gap = settle_ms + steps * step_ms
+    scale_moves: bool = False         # the collector turns faster for short moves: min_gap_ms is the time of the
+                                      # LONGEST move (half way round) and an n-slice move takes
+                                      # min_gap_ms * sqrt(n / (n_slots / 2)). Must match collector.ino.
     same_slot_ok: bool = True         # two close parts for the same slot are both sorted
     n_slots: int = 7
     resort_slot: int = 0
@@ -122,6 +128,9 @@ class Config:
         """Time the collector needs between a part for slot a and the next one for slot b."""
         if a == b:
             return 0.0
+        if self.scale_moves:
+            d = abs(a - b) % self.n_slots
+            return self.min_gap_ms * (min(d, self.n_slots - d) / (self.n_slots // 2)) ** 0.5
         if self.step_ms <= 0:
             return self.min_gap_ms
         d = abs(a - b) % self.n_slots
