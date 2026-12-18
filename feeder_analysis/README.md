@@ -26,8 +26,12 @@ ratio 0.0138.
 
 - MATLAB with the Control System Toolbox (`tf`, `bodeplot`).
 - `MOTION.mat` in the same folder. It must contain `ExpData`, with time in seconds in column 1 and the x and
-  y position in millimetres in columns 2 and 3. **This data file is not in the repository**; it was not with
-  the script when it was added here.
+  y position in millimetres in columns 2 and 3. **This data file is not in the repository.**
+
+`MOTION.mat` was produced by tracking the tray in the slow-motion video with the Pendulum Motion Analyzer
+MATLAB app written by Prof. Tingyi Leo Liu (UMass Amherst). That app is his property, so it is not included
+or linked here. Any tool that tracks a point in video and saves time, x and y in the layout above will work
+in its place.
 
 The parameters at the top of the script (mass, spring dimensions, modulus, motor speed, eccentric mass) are
 the values used for the final feeder.
